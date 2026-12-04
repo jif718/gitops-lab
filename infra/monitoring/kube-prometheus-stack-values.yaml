@@ -14,7 +14,10 @@ prometheus:
 
 grafana:
   enabled: true
-  adminPassword: admin123
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
   sidecar:
     dashboards:
       searchNamespace: ALL
