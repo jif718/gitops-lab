@@ -6,3 +6,4 @@ chart:
   path: .
 destination:
   namespace: default
+sharedChart: false
