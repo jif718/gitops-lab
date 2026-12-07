@@ -1,9 +1,9 @@
 name: flask-demo-2
-istioCanary: false
+istioCanary: true
+sharedChart: true     # true: generic chart + apps/<name>/values.yaml
 chart:
-  repoURL: http://linux03.local:3000/admin/flask-demo-2-chart.git
-  targetRevision: main
+  repoURL: http://linux03.local:3000/admin/rollout-app-chart.git
+  targetRevision: v0.2.0   # pin by tag, never main
   path: .
 destination:
   namespace: default
-sharedChart: false

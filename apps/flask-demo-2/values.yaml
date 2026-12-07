@@ -1,0 +1,14 @@
+image:
+  repository: linux02.local/myapp/flask-demo-2
+  tag: "20260814133637-762ea88"
+host: flask-demo-2.local
+env:
+  - name: KAFKA_BOOTSTRAP
+    value: "lab-kafka-kafka-bootstrap.kafka.svc:9092"
+  - name: KAFKA_TOPIC
+    value: "orders"
+probes:
+  liveness:
+    path: /health
+  readiness:
+    path: /health
