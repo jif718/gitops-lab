@@ -1,8 +1,9 @@
 name: html5demos
 istioCanary: true
+sharedChart: true     # true: generic chart + apps/html5demos/values.yaml; false: standalone chart repo
 chart:
-  repoURL: http://linux03.local:3000/admin/html5demos-chart.git
-  targetRevision: main
+  repoURL: http://linux03.local:3000/admin/rollout-app-chart.git
+  targetRevision: v0.1.0   # pin by tag, never main
   path: .
 destination:
   namespace: default

@@ -1,0 +1,5 @@
+image:
+  repository: linux02.local/myapp/html5demos
+  tag: "20261117063639-deb4982"
+containerPort: 80
+host: html5demos.local

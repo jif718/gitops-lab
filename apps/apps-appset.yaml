@@ -20,10 +20,6 @@ spec:
         - resources-finalizer.argocd.argoproj.io
     spec:
       project: default
-      source:
-        repoURL: "{{ .chart.repoURL }}"
-        targetRevision: "{{ .chart.targetRevision }}"
-        path: "{{ .chart.path }}"
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{ .destination.namespace }}"
@@ -33,8 +29,26 @@ spec:
           selfHeal: true
   # Per-app conditional fields live here, driven by config.yaml flags
   templatePatch: |
-    {{- if .istioCanary }}
     spec:
+    {{- if .sharedChart }}
+      sources:
+        - repoURL: "{{ .chart.repoURL }}"
+          targetRevision: "{{ .chart.targetRevision }}"
+          path: "{{ .chart.path }}"
+          helm:
+            releaseName: "{{ .name }}"
+            valueFiles:
+              - "$values/apps/{{ .name }}/values.yaml"
+        - repoURL: http://linux03.local:3000/admin/gitops-lab.git
+          targetRevision: main
+          ref: values
+    {{- else }}
+      source:
+        repoURL: "{{ .chart.repoURL }}"
+        targetRevision: "{{ .chart.targetRevision }}"
+        path: "{{ .chart.path }}"
+    {{- end }}
+    {{- if .istioCanary }}
       ignoreDifferences:
         - group: networking.istio.io
           kind: VirtualService
