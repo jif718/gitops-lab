@@ -1,6 +1,6 @@
 image:
   repository: linux02.local/myapp/flask-demo-2
-  tag: "20260814133637-762ea88"
+  tag: "20261207103109-e1ceab2"
 host: flask-demo-2.local
 env:
   - name: KAFKA_BOOTSTRAP
