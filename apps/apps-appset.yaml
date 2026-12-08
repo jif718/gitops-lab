@@ -49,6 +49,8 @@ spec:
           - PruneLast=true
   # canary on: Argo Rollouts rewrites VS weights and DR subset labels -> ignore that drift.
   # canary off: chart renders static VS/no DR, nothing to ignore.
+  # NOTE: the patch must never render a bare `spec:` (null) - a merge patch with null
+  # deletes the whole spec ("Destination server missing from app spec").
   templatePatch: |
     spec:
     {{- if .istioCanary }}
@@ -63,4 +65,6 @@ spec:
           jsonPointers:
             - /spec/subsets/0/labels
             - /spec/subsets/1/labels
+    {{- else }}
+      ignoreDifferences: []
     {{- end }}
