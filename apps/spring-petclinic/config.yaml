@@ -1,5 +1,5 @@
 name: spring-petclinic
-istioCanary: true
+istioCanary: false
 sharedChart: true     # true: generic chart + apps/spring-petclinic/values.yaml; false: standalone chart repo
 chart:
   repoURL: http://linux03.local:3000/admin/rollout-app-chart.git
