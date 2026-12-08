@@ -538,6 +538,20 @@ controller:
               - displayName: "gitea"
                 serverUrl: "http://linux03.local:3000"
                 manageHooks: false
+      shared-library: |
+        unclassified:
+          globalLibraries:
+            libraries:
+              - name: "jenkins-shared-lib"
+                defaultVersion: "main"
+                implicit: false              # Jenkinsfile must opt in with @Library
+                allowVersionOverride: true   # lets a Jenkinsfile pin @Library('jenkins-shared-lib@v1.0.0')
+                retriever:
+                  modernSCM:
+                    scm:
+                      git:
+                        remote: "http://linux03.local:3000/admin/jenkins-shared-lib.git"
+                        credentialsId: "gitea-token"
       credentials: |
         credentials:
           system:
