@@ -20,6 +20,23 @@ spec:
         - resources-finalizer.argocd.argoproj.io
     spec:
       project: default
+      sources:
+        # ALL apps use the same generic chart at ONE pinned tag (bump it here, in one place).
+        - repoURL: http://linux03.local:3000/admin/rollout-app-chart.git
+          targetRevision: v0.3.0   # pin by tag, never main
+          path: .
+          helm:
+            releaseName: "{{ .name }}"
+            parameters:
+              # THE canary switch: config.yaml istioCanary -> chart canary.enabled
+              # (helm.parameters beats valueFiles, so values.yaml cannot override it)
+              - name: canary.enabled
+                value: "{{ .istioCanary }}"
+            valueFiles:
+              - "$values/apps/{{ .name }}/values.yaml"
+        - repoURL: http://linux03.local:3000/admin/gitops-lab.git
+          targetRevision: main
+          ref: values
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{ .destination.namespace }}"
@@ -27,27 +44,13 @@ spec:
         automated:
           prune: true
           selfHeal: true
-  # Per-app conditional fields live here, driven by config.yaml flags
+        syncOptions:
+          # when toggling the switch, create/update first and delete DR/stable/canary svc last
+          - PruneLast=true
+  # canary on: Argo Rollouts rewrites VS weights and DR subset labels -> ignore that drift.
+  # canary off: chart renders static VS/no DR, nothing to ignore.
   templatePatch: |
     spec:
-    {{- if .sharedChart }}
-      sources:
-        - repoURL: "{{ .chart.repoURL }}"
-          targetRevision: "{{ .chart.targetRevision }}"
-          path: "{{ .chart.path }}"
-          helm:
-            releaseName: "{{ .name }}"
-            valueFiles:
-              - "$values/apps/{{ .name }}/values.yaml"
-        - repoURL: http://linux03.local:3000/admin/gitops-lab.git
-          targetRevision: main
-          ref: values
-    {{- else }}
-      source:
-        repoURL: "{{ .chart.repoURL }}"
-        targetRevision: "{{ .chart.targetRevision }}"
-        path: "{{ .chart.path }}"
-    {{- end }}
     {{- if .istioCanary }}
       ignoreDifferences:
         - group: networking.istio.io
