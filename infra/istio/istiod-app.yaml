@@ -16,6 +16,8 @@ spec:
         hub: linux02.local/devops            # Harbor mirror of docker.io/istio (pilot, proxyv2)
         global:
           hub: linux02.local/devops
+          imagePullSecrets:
+            - harbor-secret
           imagePullPolicy: IfNotPresent   # never hit the registry when the image is cached
         pilot:
           resources:

@@ -14,6 +14,8 @@ spec:
     helm:
       values: |
         imagePullPolicy: IfNotPresent   # gateway uses `image: auto`; without this it defaults to Always
+        imagePullSecrets:
+          - name: harbor-secret
         service:
           type: LoadBalancer
           loadBalancerIP: 10.211.55.201   # pin VIP so hosts/docs stay stable
