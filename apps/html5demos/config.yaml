@@ -1,4 +1,4 @@
 name: html5demos
-istioCanary: true        # single canary switch: true = canary release, false = plain rolling update
+istioCanary: false        # single canary switch: true = canary release, false = plain rolling update
 destination:
   namespace: default

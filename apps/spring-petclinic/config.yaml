@@ -1,4 +1,4 @@
 name: spring-petclinic
-istioCanary: false        # single canary switch: true = canary release, false = plain rolling update
+istioCanary: true        # single canary switch: true = canary release, false = plain rolling update
 destination:
   namespace: default
