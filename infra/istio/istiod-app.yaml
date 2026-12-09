@@ -8,13 +8,15 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://istio-release.storage.googleapis.com/charts
+    repoURL: https://blob.istio.io/istio-release/charts
     chart: istiod
-    targetRevision: 1.30.2
+    targetRevision: 1.32.1
     helm:
       values: |
+        hub: linux02.local/devops            # Harbor mirror of docker.io/istio (pilot, proxyv2)
         global:
-          imagePullPolicy: IfNotPresent
+          hub: linux02.local/devops
+          imagePullPolicy: IfNotPresent   # never hit the registry when the image is cached
         pilot:
           resources:
             requests:

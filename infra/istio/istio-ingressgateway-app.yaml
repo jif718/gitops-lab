@@ -8,11 +8,12 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://istio-release.storage.googleapis.com/charts
+    repoURL: https://blob.istio.io/istio-release/charts
     chart: gateway
-    targetRevision: 1.30.2
+    targetRevision: 1.32.1
     helm:
       values: |
+        imagePullPolicy: IfNotPresent   # gateway uses `image: auto`; without this it defaults to Always
         service:
           type: LoadBalancer
           loadBalancerIP: 10.211.55.201   # pin VIP so hosts/docs stay stable
@@ -34,7 +35,6 @@ spec:
             memory: 256Mi
         autoscaling:
           enabled: false
-        imagePullPolicy: IfNotPresent
   destination:
     server: https://kubernetes.default.svc
     namespace: istio-ingress
