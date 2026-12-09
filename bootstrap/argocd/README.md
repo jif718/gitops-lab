@@ -8,8 +8,10 @@ Day-2 upgrades:
 
 ## Rebuild sequence (after kubeadm + bootstrap/flannel; Gitea & Harbor must be up)
 1. helm install argocd argo/argo-cd --version 10.20.2 -n argocd --create-namespace -f values.yaml
-2. Manual secrets (see ../../secrets/README.md): gitea repo creds (argocd repo add,
-   --grpc-web), harbor-creds (dockerconfigjson, used by image-updater), harbor-ca
+2. Manual secret (see ../../infra/secrets/README.md): gitea repo creds (argocd repo add,
+   --grpc-web). Must cover every Gitea repo ArgoCD reads: gitops-lab and rollout-app-chart.
+   (harbor-creds / harbor-ca are no longer needed: ArgoCD Image Updater was removed,
+   image tags are now written back to Git by Jenkins via jenkins-shared-lib)
 3. kubectl apply -f ../../root-app.yaml   # App-of-Apps seed; everything else syncs from Git
 
 ## Checking for new versions
