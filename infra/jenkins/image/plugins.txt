@@ -1,0 +1,23 @@
+# --- core pipeline / SCM ---
+workflow-aggregator
+pipeline-groovy-lib
+pipeline-stage-view
+git
+gitea
+# --- k8s agents / JCasC / credentials ---
+kubernetes
+configuration-as-code
+credentials-binding
+# --- UI / formatting ---
+antisamy-markup-formatter
+locale
+# --- new ---
+junit
+pipeline-utility-steps
+timestamper
+jacoco
+warnings-ng
+prometheus
+http_request
+ws-cleanup
+sonar

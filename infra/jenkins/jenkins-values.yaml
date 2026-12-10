@@ -45,7 +45,7 @@ controller:
     repository: "devops/jenkins"
 
     # -- Controller image tag override; i.e., tag: "2.440.1-jdk21"
-    tag: "2.580.2-jdk25-r1"
+    tag: "2.580.3-jdk25-r1"
 
     # -- Controller image tag label
     tagLabel: jdk21
