@@ -549,7 +549,7 @@ controller:
                 retriever:
                   modernSCM:
                     scm:
-                      git:
+                      gitSource:
                         remote: "http://linux03.local:3000/admin/jenkins-shared-lib.git"
                         credentialsId: "gitea-token"
       credentials: |
