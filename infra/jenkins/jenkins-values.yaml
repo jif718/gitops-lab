@@ -48,7 +48,7 @@ controller:
     tag: "2.580.3-jdk25-r1"
 
     # -- Controller image tag label
-    tagLabel: jdk21
+    tagLabel: jdk25
     # -- Controller image pull policy
     pullPolicy: "IfNotPresent"
 
