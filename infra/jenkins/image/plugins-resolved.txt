@@ -14,6 +14,8 @@ commons-compress-api:1.28.0-100.v784338f94806
 commons-lang3-api:3.21.0-122.v6a_ea_4fd34049
 commons-text-api:1.15.0-218.va_61573470393
 configuration-as-code:2158.v19094c26f825
+coverage-model-api:0.86.0-13.v16ea_05ef2429
+coverage:4.3658.v99c44c55d30c
 credentials-binding:728.v902a_273b_8947
 credentials:1522.v3c31b_8ea_06fe
 data-tables-api:2.3.8-1673.vf661a_d2c895c
@@ -33,7 +35,6 @@ ionicons-api:94.vcc3065403257
 jackson-annotations2-api:2.23-28.v3db_d0f5f2387
 jackson2-api:2.22.4-449.v4ee9f4ec4123
 jackson3-api:3.3.0-106.v7fce5d2b_e547
-jacoco:3.3.7
 jakarta-activation-api:2.1.4-1
 jakarta-mail-api:2.1.5-1
 jakarta-xml-bind-api:4.0.9-19.v2b_a_5b_44d9a_1c

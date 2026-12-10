@@ -15,7 +15,7 @@ locale
 junit
 pipeline-utility-steps
 timestamper
-jacoco
+coverage
 warnings-ng
 prometheus
 http_request
