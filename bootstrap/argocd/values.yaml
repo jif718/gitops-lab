@@ -6,4 +6,19 @@ configs:
   params:
     server.insecure: true      # TLS terminated at NGF gateway, not at argocd-server
 
-# pin nothing else for now; migrate first, tune later
+# bootstrap/argocd/values.yaml (append)
+# release: prometheus label is required by Prometheus serviceMonitorSelector
+controller:
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      additionalLabels:
+        release: prometheus
+repoServer:
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      additionalLabels:
+        release: prometheus
