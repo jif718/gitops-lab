@@ -1,4 +1,4 @@
 image:
   repository: linux02.local/myapp/spring-petclinic
-  tag: "20261214104953-b8f72e6"
+  tag: "20261215090517-f504e84"
 host: spring-petclinic.local
