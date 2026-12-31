@@ -1,4 +1,4 @@
 image:
   repository: linux02.local/myapp/flask-demo-1
-  tag: "20261230053424-cf19d92"
+  tag: "20261231024628-79fd4ff"
 host: flask-demo-1.local
