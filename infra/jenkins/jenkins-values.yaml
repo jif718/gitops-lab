@@ -598,6 +598,24 @@ controller:
                   - key: "jenkins/jenkins-jenkins-agent"
                     value: "true"
                 templates:
+                  - name: "gitops-agent"
+                    namespace: "jenkins"
+                    label: "gitops"
+                    serviceAccount: "default"
+                    podRetention: "never"
+                    instanceCap: 2
+                    yamlMergeStrategy: "override"
+                    imagePullSecrets:
+                      - name: "harbor-secret"
+                    containers:
+                      - name: "jnlp"
+                        image: "linux02.local/devops/python-agent:3.11-jdk21"
+                        workingDir: "/home/jenkins/agent"
+                        resourceRequestCpu: "100m"
+                        resourceRequestMemory: "256Mi"
+                        resourceLimitCpu: "500m"
+                        resourceLimitMemory: "512Mi"
+                                        
                   - name: "python-agent"
                     namespace: "jenkins"
                     label: "python"
